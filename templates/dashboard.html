@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- ✅ Font Awesome (REQUIRED for icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+            color: #667eea;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* DASHBOARD */
+        .dashboard {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .dashboard h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .dashboard h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .username {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .booking-box {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .no-booking {
+            color: #999;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 400px) {
+            .dashboard {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ✅ BACK BUTTON WITH ICON -->
+    <button class="back-btn" onclick="history.back()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <div class="dashboard">
+        <h2>Welcome <span class="username">{{ user.username }}</span></h2>
+
+        <a href="/booking/" class="btn">Book Slot</a>
+
+        <h3>Your Latest Booking</h3>
+        <button id="moreBookingsBtn" class="btn" style="margin-bottom: 20px;">
+            View All Bookings
+        </button>
+
+        <div id="latestBooking">
+            {% if bookings %}
+                {% with booking=bookings.0 %}
+                <div class="booking-box">
+                    📅 {{ booking.date }} | ⏰ {{ booking.time }}
+                </div>
+                {% endwith %}
+            {% else %}
+                <div class="booking-box no-booking">
+                    No bookings yet
+                </div>
+            {% endif %}
+        </div>
+
+        <div id="allBookings" style="display: none;">
+            <h4>All Your Bookings ({{ bookings.count }})</h4>
+            {% for booking in bookings %}
+            <div class="booking-box">
+                📅 {{ booking.date }} | ⏰ {{ booking.time }}
+            </div>
+            {% endfor %}
+            <button onclick="toggleBookings()" class="btn" style="margin-top: 15px;">
+                Show Latest Only
+            </button>
+        </div>
+
+        <script>
+            function toggleBookings() {
+                const latest = document.getElementById('latestBooking');
+                const all = document.getElementById('allBookings');
+                const btn = document.getElementById('moreBookingsBtn');
+                
+                if (all.style.display === 'none') {
+                    all.style.display = 'block';
+                    latest.style.display = 'none';
+                    btn.textContent = 'Show Latest Only';
+                } else {
+                    all.style.display = 'none';
+                    latest.style.display = 'block';
+                    btn.textContent = 'View All Bookings';
+                }
+            }
+            
+            document.getElementById('moreBookingsBtn').onclick = toggleBookings;
+        </script>
+    </div>
+
+</body>
+</html>

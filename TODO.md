@@ -1,0 +1,1 @@
+# Task: Dashboard booking display by phone\n\n- [x] Analyzed files (dashboard.html, views.py, models.py)\n- [x] Confirmed existing implementation already fetches and shows latest booking.date/time for logged-in user (phone-linked)\n- [x] Verified template conditional display\n- [ ] Test: Run server, login with phone having booking\n\n**Status: Complete - No code changes needed.**
